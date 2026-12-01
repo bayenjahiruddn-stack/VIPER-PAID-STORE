@@ -1,0 +1,3124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VIPER PAID STORE — CHEAPEST PRICE</title>
+  <style>
+    :root {
+      --bg: #05020d;
+      --panel: rgba(14, 9, 29, 0.78);
+      --panel-hover: rgba(24, 15, 48, 0.92);
+      --drawer-bg: rgba(7, 4, 18, 0.98);
+      --text: #f8fafc;
+      --muted: #a5b4fc;
+
+      --glow: #00f0ff;
+      --glow-soft: rgba(0, 240, 255, 0.14);
+      --glow-border: rgba(0, 240, 255, 0.36);
+      --glow-border-bright: rgba(0, 240, 255, 0.85);
+      --glow-shadow: rgba(0, 240, 255, 0.3);
+      --glow-text-dark: #030812;
+      --particle-rgb: 0, 240, 255;
+    }
+
+    body[data-glow="red"] {
+      --glow: #ff2442;
+      --glow-soft: rgba(255, 36, 66, 0.15);
+      --glow-border: rgba(255, 36, 66, 0.38);
+      --glow-border-bright: rgba(255, 36, 66, 0.85);
+      --glow-shadow: rgba(255, 36, 66, 0.32);
+      --glow-text-dark: #160205;
+      --particle-rgb: 255, 36, 66;
+    }
+
+    body[data-glow="yellow"] {
+      --glow: #ffd000;
+      --glow-soft: rgba(255, 208, 0, 0.14);
+      --glow-border: rgba(255, 208, 0, 0.36);
+      --glow-border-bright: rgba(255, 208, 0, 0.85);
+      --glow-shadow: rgba(255, 208, 0, 0.3);
+      --glow-text-dark: #141000;
+      --particle-rgb: 255, 208, 0;
+    }
+
+    body[data-glow="cyan"] {
+      --glow: #00f0ff;
+      --glow-soft: rgba(0, 240, 255, 0.14);
+      --glow-border: rgba(0, 240, 255, 0.36);
+      --glow-border-bright: rgba(0, 240, 255, 0.85);
+      --glow-shadow: rgba(0, 240, 255, 0.3);
+      --glow-text-dark: #030812;
+      --particle-rgb: 0, 240, 255;
+    }
+
+    body[data-glow="blue"] {
+      --glow: #2979ff;
+      --glow-soft: rgba(41, 121, 255, 0.16);
+      --glow-border: rgba(41, 121, 255, 0.38);
+      --glow-border-bright: rgba(41, 121, 255, 0.85);
+      --glow-shadow: rgba(41, 121, 255, 0.32);
+      --glow-text-dark: #030714;
+      --particle-rgb: 41, 121, 255;
+    }
+
+    body[data-glow="green"] {
+      --glow: #22c55e;
+      --glow-soft: rgba(34, 197, 94, 0.15);
+      --glow-border: rgba(34, 197, 94, 0.38);
+      --glow-border-bright: rgba(74, 222, 128, 0.88);
+      --glow-shadow: rgba(34, 197, 94, 0.34);
+      --glow-text-dark: #041208;
+      --particle-rgb: 34, 197, 94;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(124, 58, 237, 0.24), transparent 55%),
+        radial-gradient(circle at 85% 35%, var(--glow-soft), transparent 45%),
+        var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      overflow-x: hidden;
+      padding-bottom: 88px;
+      position: relative;
+    }
+
+    body.login-only-mode {
+      padding-bottom: 0;
+    }
+    body.login-only-mode header,
+    body.login-only-mode .drawer,
+    body.login-only-mode .drawer-backdrop,
+    body.login-only-mode .fab-telegram {
+      display: none !important;
+    }
+    body.login-only-mode .login-stage {
+      min-height: 100vh;
+    }
+
+    .ico {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      display: inline-block;
+    }
+
+    .ico-lg {
+      width: 24px;
+      height: 24px;
+      flex-shrink: 0;
+      display: inline-block;
+    }
+
+    @keyframes pullUpPage {
+      0% {
+        opacity: 0;
+        transform: translateY(34px) scale(0.985);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes cardFloatPull {
+      0%, 100% {
+        transform: translateY(4px);
+      }
+      50% {
+        transform: translateY(-5px);
+      }
+    }
+
+    .login-panel-card {
+      animation: cardFloatPull 4.6s ease-in-out infinite;
+      will-change: transform;
+    }
+
+    .view {
+      display: none;
+      position: relative;
+      z-index: 2;
+    }
+
+    .view.active {
+      display: block;
+      animation: pullUpPage 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .fab-telegram {
+      position: fixed;
+      right: 16px;
+      bottom: 18px;
+      z-index: 75;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: var(--glow);
+      color: var(--glow-text-dark);
+      border: 2px solid rgba(255, 255, 255, 0.25);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      box-shadow: 0 8px 26px rgba(0, 0, 0, 0.6), 0 0 22px var(--glow-shadow);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .fab-telegram:hover {
+      transform: translateY(-2px) scale(1.05);
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(6, 3, 16, 0.86);
+      backdrop-filter: blur(18px) saturate(150%);
+      -webkit-backdrop-filter: blur(18px) saturate(150%);
+      border-bottom: 1px solid rgba(168, 85, 247, 0.28);
+    }
+
+    .nav {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .menu-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: rgba(168, 85, 247, 0.14);
+      border: 1px solid rgba(168, 85, 247, 0.45);
+      color: #e9d5ff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .crown-logo {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, rgba(168, 85, 247, 0.28), rgba(59, 130, 246, 0.2));
+      border: 1px solid rgba(192, 132, 252, 0.5);
+      color: #e9d5ff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 16px rgba(168, 85, 247, 0.45);
+      flex-shrink: 0;
+    }
+
+    .brand-stack {
+      line-height: 1.05;
+    }
+
+    .brand-title {
+      font-weight: 900;
+      font-size: 0.95rem;
+      letter-spacing: 0.04em;
+      color: #fff;
+    }
+
+    .brand-title span {
+      color: #c084fc;
+      text-shadow: 0 0 12px rgba(192, 132, 252, 0.7);
+    }
+
+    .brand-sub {
+      font-size: 0.52rem;
+      letter-spacing: 0.16em;
+      color: #94a3b8;
+      text-transform: uppercase;
+    }
+
+    .status-pill {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(15, 10, 32, 0.85);
+      border: 1px solid rgba(168, 85, 247, 0.32);
+      font-size: 0.66rem;
+      color: #e2e8f0;
+      white-space: nowrap;
+    }
+
+    @media (min-width: 540px) {
+      .status-pill {
+        display: inline-flex;
+      }
+    }
+
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #22c55e;
+      box-shadow: 0 0 8px #22c55e;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-shrink: 0;
+    }
+
+    .glow-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--glow-soft);
+      border: 1px solid var(--glow-border-bright);
+      color: var(--glow);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.66rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 0 12px var(--glow-shadow);
+    }
+
+    .toggle-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--glow);
+      box-shadow: 0 0 8px var(--glow);
+    }
+
+    .avatar-chip {
+      height: 32px;
+      padding: 0 9px;
+      border-radius: 999px;
+      background: rgba(168, 85, 247, 0.16);
+      border: 1px solid rgba(192, 132, 252, 0.45);
+      color: #f3e8ff;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(4px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease;
+    }
+
+    .drawer-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .drawer {
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      z-index: 90;
+      width: 275px;
+      max-width: 82vw;
+      background: var(--drawer-bg);
+      border-right: 1px solid var(--glow-border-bright);
+      box-shadow: 10px 0 36px rgba(0, 0, 0, 0.8);
+      transform: translateX(-100%);
+      transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 18px 14px;
+    }
+
+    .drawer.open {
+      transform: translateX(0);
+    }
+
+    .drawer-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      margin-bottom: 14px;
+    }
+
+    .drawer-title {
+      font-weight: 800;
+      font-size: 0.88rem;
+      letter-spacing: 0.1em;
+      color: var(--glow);
+    }
+
+    .close-drawer {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.06);
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .drawer-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .drawer-item,
+    .drawer-link {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 10px 13px;
+      border-radius: 11px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid transparent;
+      color: var(--text);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+
+    .drawer-item svg,
+    .drawer-link svg {
+      width: 19px;
+      height: 19px;
+      color: var(--glow);
+      flex-shrink: 0;
+    }
+
+    .drawer-item:hover,
+    .drawer-item.active,
+    .drawer-link:hover {
+      background: var(--glow-soft);
+      border-color: var(--glow-border);
+      color: var(--glow);
+    }
+
+    .drawer-footer {
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      text-align: center;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.66rem;
+      letter-spacing: 0.08em;
+      color: var(--glow);
+    }
+
+    .wrap {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 16px 14px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .hero-balance-card {
+      position: relative;
+      border-radius: 20px;
+      padding: 20px 16px;
+      background:
+        radial-gradient(circle at 20% 50%, rgba(168, 85, 247, 0.28), transparent 50%),
+        radial-gradient(circle at 80% 50%, rgba(124, 58, 237, 0.28), transparent 50%),
+        linear-gradient(145deg, rgba(24, 12, 54, 0.9), rgba(11, 6, 26, 0.95));
+      border: 1.5px solid rgba(192, 132, 252, 0.68);
+      box-shadow:
+        0 0 28px rgba(147, 51, 234, 0.35),
+        inset 0 0 24px rgba(168, 85, 247, 0.18);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .side-icon {
+      width: 54px;
+      height: 54px;
+      border-radius: 16px;
+      background: rgba(168, 85, 247, 0.16);
+      border: 1px solid rgba(192, 132, 252, 0.35);
+      color: #e9d5ff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 20px rgba(168, 85, 247, 0.45);
+      flex-shrink: 0;
+    }
+
+    .balance-center {
+      flex: 1;
+    }
+
+    .balance-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: #cbd5e1;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .balance-amount {
+      font-size: clamp(2.1rem, 7vw, 2.8rem);
+      font-weight: 900;
+      line-height: 1.05;
+      color: #ffffff;
+      text-shadow: 0 0 22px rgba(192, 132, 252, 0.85), 0 0 38px rgba(124, 58, 237, 0.65);
+    }
+
+    .four-stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    @media (min-width: 560px) {
+      .four-stats {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .mini-stat {
+      border-radius: 16px;
+      padding: 14px 12px 12px;
+      position: relative;
+      overflow: hidden;
+      background: rgba(11, 14, 28, 0.88);
+      border: 1.5px solid var(--accent-clr);
+      box-shadow: 0 0 18px var(--accent-glow), inset 0 0 14px var(--accent-soft);
+    }
+
+    .mini-stat-icon {
+      color: var(--accent-clr);
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .mini-stat-num {
+      font-size: 1.65rem;
+      font-weight: 900;
+      color: #ffffff;
+      line-height: 1.1;
+      margin-bottom: 3px;
+    }
+
+    .mini-stat-title {
+      font-size: 0.64rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: #cbd5e1;
+      text-transform: uppercase;
+    }
+
+    .mini-stat-corner {
+      position: absolute;
+      right: 8px;
+      bottom: 6px;
+      color: var(--accent-clr);
+      opacity: 0.35;
+    }
+
+    .deposit-strip {
+      border-radius: 18px;
+      padding: 14px 16px;
+      background:
+        radial-gradient(circle at 15% 50%, rgba(16, 185, 129, 0.25), transparent 55%),
+        linear-gradient(135deg, rgba(6, 36, 28, 0.9), rgba(7, 17, 24, 0.95));
+      border: 1.5px solid rgba(52, 211, 153, 0.72);
+      box-shadow: 0 0 24px rgba(16, 185, 129, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .deposit-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .wallet-badge-ico {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: rgba(16, 185, 129, 0.18);
+      border: 1px solid rgba(52, 211, 153, 0.45);
+      color: #6ee7b7;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .deposit-val {
+      font-size: 1.45rem;
+      font-weight: 900;
+      color: #ffffff;
+      line-height: 1.1;
+    }
+
+    .deposit-sub {
+      font-size: 0.64rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: #a7f3d0;
+      text-transform: uppercase;
+    }
+
+    .deposit-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: rgba(16, 185, 129, 0.18);
+      border: 1.5px solid #34d399;
+      color: #6ee7b7;
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 0 0 14px rgba(16, 185, 129, 0.3);
+    }
+
+    .sellers-card {
+      border-radius: 20px;
+      padding: 16px;
+      background: linear-gradient(150deg, rgba(22, 11, 48, 0.92), rgba(9, 6, 22, 0.96));
+      border: 1.5px solid rgba(168, 85, 247, 0.58);
+      box-shadow: 0 0 26px rgba(124, 58, 237, 0.25);
+    }
+
+    .sellers-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(168, 85, 247, 0.25);
+    }
+
+    .sellers-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.9rem;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #fff;
+    }
+
+    .sellers-title svg {
+      color: #c084fc;
+    }
+
+    .view-all-btn {
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(139, 92, 246, 0.22);
+      border: 1px solid rgba(192, 132, 252, 0.5);
+      color: #f3e8ff;
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.78rem;
+    }
+
+    th {
+      text-align: left;
+      font-size: 0.64rem;
+      letter-spacing: 0.08em;
+      color: #94a3b8;
+      padding: 6px 6px 10px;
+      text-transform: uppercase;
+    }
+
+    td {
+      padding: 9px 6px;
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+      color: #e2e8f0;
+      white-space: nowrap;
+    }
+
+    .rank-badge {
+      width: 22px;
+      height: 22px;
+      border-radius: 7px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.74rem;
+      background: rgba(139, 92, 246, 0.28);
+      border: 1px solid rgba(192, 132, 252, 0.45);
+      color: #f3e8ff;
+    }
+
+    .role-pill {
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      background: rgba(124, 58, 237, 0.35);
+      border: 1px solid rgba(168, 85, 247, 0.5);
+      color: #e9d5ff;
+    }
+
+    .bal-col {
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    .action-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .tile-btn {
+      border-radius: 14px;
+      padding: 13px 10px;
+      background: rgba(13, 10, 28, 0.88);
+      border: 1.5px solid var(--tile-clr);
+      box-shadow: 0 0 15px var(--tile-glow);
+      color: #ffffff;
+      font-size: 0.82rem;
+      font-weight: 700;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.16s ease;
+    }
+
+    .tile-btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .tile-btn svg {
+      color: var(--tile-clr);
+    }
+
+    .panel-footer-box {
+      border-radius: 16px;
+      padding: 14px 16px;
+      background: rgba(12, 8, 26, 0.85);
+      border: 1px solid rgba(168, 85, 247, 0.35);
+      text-align: center;
+    }
+
+    .panel-footer-main {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.82rem;
+      color: #e2e8f0;
+      margin-bottom: 3px;
+    }
+
+    .panel-footer-main svg {
+      color: #38bdf8;
+    }
+
+    .panel-footer-main strong {
+      color: #c084fc;
+      font-weight: 900;
+    }
+
+    .panel-footer-copy {
+      font-size: 0.68rem;
+      color: #64748b;
+    }
+
+    .login-stage {
+      position: relative;
+      min-height: calc(100vh - 60px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 14px;
+      background: #020506;
+      overflow: hidden;
+    }
+
+    #loginParticlesCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .login-panel-card {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 345px;
+      border-radius: 20px;
+      padding: 24px 20px 20px;
+      background: linear-gradient(180deg, rgba(10, 18, 26, 0.94), rgba(5, 10, 15, 0.97));
+      border: 1.5px solid var(--glow-border-bright);
+      box-shadow: 0 0 35px var(--glow-shadow), inset 0 0 24px var(--glow-soft);
+      text-align: center;
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .login-shield-wrap {
+      width: 50px;
+      height: 50px;
+      margin: 0 auto 12px;
+      border-radius: 14px;
+      background: var(--glow-soft);
+      border: 1px solid var(--glow-border-bright);
+      color: var(--glow);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 18px var(--glow-shadow);
+    }
+
+    .login-title {
+      font-size: 1.25rem;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      color: #ffffff;
+      margin-bottom: 3px;
+    }
+
+    .login-sub {
+      font-size: 0.62rem;
+      letter-spacing: 0.18em;
+      color: var(--glow);
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .auth-mode-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      padding: 4px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      margin-bottom: 12px;
+    }
+
+    .auth-mode-btn {
+      padding: 7px 8px;
+      border-radius: 7px;
+      border: none;
+      background: transparent;
+      color: #94a3b8;
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .auth-mode-btn.active {
+      background: var(--glow);
+      color: var(--glow-text-dark);
+    }
+
+    .login-input {
+      width: 100%;
+      padding: 11px 12px;
+      margin-bottom: 10px;
+      border-radius: 9px;
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      background: rgba(12, 19, 28, 0.92);
+      color: #f8fafc;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      outline: none;
+    }
+
+    .login-input:focus {
+      border-color: var(--glow);
+      box-shadow: 0 0 12px var(--glow-shadow);
+    }
+
+    .login-feedback {
+      min-height: 18px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #ff4d67;
+      margin-bottom: 8px;
+      line-height: 1.35;
+    }
+
+    .login-feedback.ok {
+      color: var(--glow);
+    }
+
+    .btn-login-now {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 9px;
+      border: none;
+      background: var(--glow);
+      color: var(--glow-text-dark);
+      font-size: 0.8rem;
+      font-weight: 900;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 0 0 18px var(--glow-shadow);
+      margin-bottom: 14px;
+      transition: box-shadow 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn-login-now:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 0 26px var(--glow);
+    }
+
+    .or-divider {
+      font-size: 0.6rem;
+      letter-spacing: 0.14em;
+      color: #94a3b8;
+      text-transform: uppercase;
+      margin-bottom: 11px;
+    }
+
+    .btn-google-login {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 9px;
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      background: rgba(15, 22, 32, 0.92);
+      color: #f1f5f9;
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      margin-bottom: 10px;
+    }
+
+    .login-links {
+      margin-top: 10px;
+      font-size: 0.68rem;
+      color: #cbd5e1;
+      line-height: 1.65;
+    }
+
+    .login-links button {
+      background: none;
+      border: none;
+      color: var(--glow);
+      font-size: 0.68rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
+    .login-foot-note {
+      margin-top: 10px;
+      font-size: 0.56rem;
+      letter-spacing: 0.1em;
+      color: #64748b;
+      text-transform: uppercase;
+    }
+
+    .hero {
+      max-width: 960px;
+      margin: 22px auto 12px;
+      padding: 0 14px;
+      text-align: center;
+    }
+
+    .sys-tag {
+      display: inline-block;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--glow);
+      background: var(--glow-soft);
+      border: 1px solid var(--glow-border);
+      padding: 5px 13px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.7rem, 5vw, 2.6rem);
+      font-weight: 900;
+      line-height: 1.15;
+      margin-bottom: 8px;
+      text-shadow: 0 0 24px var(--glow-shadow);
+    }
+
+    .hero h1 em {
+      font-style: normal;
+      color: var(--glow);
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 0.88rem;
+      max-width: 520px;
+      margin: 0 auto 18px;
+    }
+
+    .filters {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 0 14px 12px;
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .filter-btn {
+      background: var(--panel);
+      color: var(--muted);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .filter-btn.active {
+      color: var(--glow-text-dark);
+      background: var(--glow);
+      border-color: var(--glow);
+      box-shadow: 0 0 18px var(--glow-shadow);
+    }
+
+    .search-wrap {
+      max-width: 960px;
+      margin: 0 auto 20px;
+      padding: 0 14px;
+    }
+
+    .search-box {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 14px;
+      background: var(--panel);
+      border: 1.5px solid var(--glow-border);
+      box-shadow: 0 0 18px var(--glow-shadow);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .search-box:focus-within {
+      border-color: var(--glow-border-bright);
+      box-shadow: 0 0 24px var(--glow-shadow);
+    }
+
+    .search-filled-ico {
+      width: 20px;
+      height: 20px;
+      color: var(--glow);
+      flex-shrink: 0;
+      display: inline-block;
+    }
+
+    .search-input {
+      width: 100%;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: var(--text);
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .search-input::placeholder {
+      color: var(--muted);
+      opacity: 0.75;
+    }
+
+    .search-clear-btn {
+      display: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 1px solid var(--glow-border);
+      background: var(--glow-soft);
+      color: var(--glow);
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .search-clear-btn.visible {
+      display: inline-flex;
+    }
+
+    .empty-search-msg {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 28px 16px;
+      border-radius: 16px;
+      background: var(--panel);
+      border: 1px dashed var(--glow-border);
+      color: var(--muted);
+      font-size: 0.86rem;
+      display: none;
+    }
+
+    .store-container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 14px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--glow-border);
+      border-radius: 16px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--glow), transparent);
+    }
+
+    .card.is-maint {
+      border-color: rgba(245, 158, 11, 0.65);
+    }
+
+    .thumb {
+      height: 104px;
+      border-radius: 12px;
+      background: var(--glow-soft);
+      border: 1px solid var(--glow-border);
+      color: var(--glow);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      margin-bottom: 12px;
+      position: relative;
+    }
+
+    .card.is-maint .thumb {
+      background: rgba(245, 158, 11, 0.12);
+      border-color: rgba(245, 158, 11, 0.55);
+      color: #fbbf24;
+    }
+
+    .badge {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.62rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: rgba(3, 5, 12, 0.85);
+      color: var(--glow);
+      border: 1px solid var(--glow-border);
+    }
+
+    .maint-status-banner {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 8px;
+      border-radius: 8px;
+      background: rgba(245, 158, 11, 0.15);
+      border: 1px solid rgba(245, 158, 11, 0.55);
+      color: #fcd34d;
+      font-size: 0.72rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .card h3 {
+      font-size: 0.96rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .card p {
+      font-size: 0.76rem;
+      color: var(--muted);
+      line-height: 1.4;
+      margin-bottom: 10px;
+    }
+
+    .card-btns {
+      display: flex;
+      gap: 7px;
+    }
+
+    .video-btn {
+      flex: 0.85;
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--glow);
+      border: 1px solid var(--glow-border);
+      padding: 9px 10px;
+      border-radius: 10px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+    }
+
+    .buy-btn {
+      flex: 1.15;
+      background: var(--glow);
+      color: var(--glow-text-dark);
+      border: none;
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 0 14px var(--glow-shadow);
+    }
+
+    .buy-btn:disabled,
+    .buy-btn.maint-locked {
+      background: rgba(245, 158, 11, 0.16);
+      color: #fcd34d;
+      border: 1px solid rgba(245, 158, 11, 0.55);
+      box-shadow: none;
+      cursor: not-allowed;
+      font-size: 0.72rem;
+    }
+
+    .subpage-wrap {
+      max-width: 780px;
+      margin: 20px auto 0;
+      padding: 0 14px;
+    }
+
+    .subpage-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .subpage-head h1 {
+      font-size: 1.45rem;
+      font-weight: 900;
+      color: var(--glow);
+    }
+
+    .action-btn {
+      background: var(--glow);
+      color: var(--glow-text-dark);
+      border: none;
+      padding: 9px 14px;
+      border-radius: 9px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .history-list {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .history-card {
+      background: var(--panel);
+      border: 1px solid var(--glow-border);
+      border-radius: 15px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .history-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .history-prod {
+      font-weight: 800;
+      font-size: 0.96rem;
+    }
+
+    .history-price {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 800;
+      color: var(--glow);
+    }
+
+    .history-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .key-chip {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.75rem;
+      color: var(--glow);
+      background: var(--glow-soft);
+      border: 1px solid var(--glow-border);
+      padding: 4px 10px;
+      border-radius: 8px;
+      user-select: all;
+    }
+
+    .profile-card {
+      background: var(--panel);
+      border: 1px solid var(--glow-border);
+      border-radius: 18px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field-group label {
+      font-size: 0.75rem;
+      color: var(--muted);
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .profile-card input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--glow-border);
+      background: rgba(255, 255, 255, 0.05);
+      color: #fff;
+      font-size: 0.88rem;
+      outline: none;
+    }
+
+    .profile-card input.locked-field {
+      background: rgba(255, 255, 255, 0.02);
+      border-color: rgba(148, 163, 184, 0.25);
+      color: #cbd5e1;
+      cursor: not-allowed;
+    }
+
+    .btn-ghost-sm {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: var(--text);
+      padding: 9px 13px;
+      border-radius: 9px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(2, 4, 10, 0.84);
+      backdrop-filter: blur(10px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-bg.open {
+      display: flex;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 380px;
+      background: rgba(11, 8, 26, 0.96);
+      border: 1px solid var(--glow-border-bright);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: 0 0 40px var(--glow-shadow);
+      animation: pullUpPage 0.25s ease forwards;
+    }
+
+    .modal.modal-wide {
+      max-width: 520px;
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+    }
+
+    .modal h2 {
+      font-size: 1.06rem;
+    }
+
+    .mini-close {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: #fff;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .item-line {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.8rem;
+      color: var(--glow);
+      margin-bottom: 14px;
+    }
+
+    .video-box {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #020308;
+      border: 1px solid var(--glow-border);
+      margin-bottom: 12px;
+    }
+
+    .video-box iframe,
+    .video-box video {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+
+    .plan-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .plan-row {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 11px 14px;
+      border-radius: 11px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--glow-border);
+      color: #fff;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .plan-row:hover {
+      background: var(--glow-soft);
+      border-color: var(--glow);
+      color: var(--glow);
+    }
+
+    .checkout-step {
+      display: none;
+    }
+
+    .checkout-step.active {
+      display: block;
+    }
+
+    .modal input {
+      width: 100%;
+      padding: 10px 12px;
+      margin-bottom: 10px;
+      border-radius: 10px;
+      border: 1px solid var(--glow-border);
+      background: rgba(255, 255, 255, 0.06);
+      color: #fff;
+      font-size: 0.86rem;
+      outline: none;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .modal-actions button {
+      flex: 1;
+      padding: 10px;
+      border-radius: 10px;
+      border: none;
+      font-weight: 800;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+
+    .btn-confirm {
+      background: var(--glow);
+      color: var(--glow-text-dark);
+    }
+
+    .btn-close {
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+    }
+  </style>
+
+  <!-- Firebase Compat SDKs (Real Online Auth + Firestore + Analytics) -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-analytics-compat.js"></script>
+</head>
+<body data-glow="cyan" class="login-only-mode">
+  <a
+    href="https://t.me/+jqB0vgCYLHxmMGVl"
+    target="_blank"
+    rel="noopener noreferrer"
+    class="fab-telegram"
+    aria-label="Join Telegram Channel"
+    title="Join Telegram Channel"
+  >
+    <svg class="ico-lg" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M21.944 4.668a1.5 1.5 0 0 0-1.62-.252L3.24 11.01a1.5 1.5 0 0 0 .122 2.83l4.155 1.32 1.61 5.043a1.5 1.5 0 0 0 2.536.61l2.297-2.298 4.022 2.97a1.5 1.5 0 0 0 2.382-.918l2.63-13.2a1.5 1.5 0 0 0-.413-1.425ZM9.14 14.33l8.63-5.41-6.51 6.96-.33 3.22-1.79-4.77Z"/>
+    </svg>
+  </a>
+
+  <div class="drawer-backdrop" id="drawerBackdrop" onclick="closeDrawer()"></div>
+  <aside class="drawer" id="sideDrawer" aria-label="Navigation Menu">
+    <div>
+      <div class="drawer-top">
+        <span class="drawer-title">VIPER MENU</span>
+        <button type="button" class="close-drawer" onclick="closeDrawer()" aria-label="Close Menu">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <nav class="drawer-nav">
+        <button type="button" class="drawer-item" id="navDashboard" onclick="openView('dashboard')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="9" rx="1"></rect>
+            <rect x="14" y="3" width="7" height="5" rx="1"></rect>
+            <rect x="14" y="12" width="7" height="9" rx="1"></rect>
+            <rect x="3" y="16" width="7" height="5" rx="1"></rect>
+          </svg>
+          <span>Dashboard</span>
+        </button>
+
+        <button type="button" class="drawer-item" id="navBuyKey" onclick="openView('home')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"></path>
+          </svg>
+          <span>Buy Key</span>
+        </button>
+
+        <button type="button" class="drawer-item" id="navHistory" onclick="openView('history')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 3v5h5"></path>
+            <path d="M3.05 13A9 9 0 1 0 6 5.3L3 8"></path>
+            <path d="M12 7v5l4 2"></path>
+          </svg>
+          <span>History</span>
+        </button>
+
+        <button type="button" class="drawer-item" id="navProfile" onclick="openView('profile')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+          <span>My Profile</span>
+        </button>
+
+        <button type="button" class="drawer-item" id="navLogout" onclick="handleLogout()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+            <polyline points="16 17 21 12 16 7"></polyline>
+            <line x1="21" y1="12" x2="9" y2="12"></line>
+          </svg>
+          <span>Log out</span>
+        </button>
+      </nav>
+    </div>
+
+    <div class="drawer-footer">
+      POWERED BY THE VIPER CHEATS
+    </div>
+  </aside>
+
+  <header>
+    <div class="nav">
+      <div class="nav-left">
+        <button type="button" class="menu-btn" onclick="openDrawer()" aria-label="Open Menu">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+
+        <div class="crown-logo" aria-hidden="true">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+            <path d="m2 19 2-12 5.5 5L12 5l2.5 7L20 7l2 12H2Z"></path>
+          </svg>
+        </div>
+
+        <div class="brand-stack">
+          <div class="brand-title">VIPER <span>PANEL</span></div>
+          <div class="brand-sub" id="announcementSub">ONLINE CLOUD SYSTEM</div>
+        </div>
+      </div>
+
+      <div class="status-pill">
+        <span class="live-dot"></span>
+        <span>Online</span>
+        <span>|</span>
+        <span id="liveDate">01 Dec 2026</span>
+        <span>|</span>
+        <span id="liveClock">10:39 AM</span>
+      </div>
+
+      <div class="nav-right">
+        <button type="button" class="glow-toggle" onclick="cycleGlow()" title="Switch Glow Color">
+          <span class="toggle-dot"></span>
+          <span id="glowBtnLabel">CYAN</span>
+        </button>
+
+        <button type="button" class="avatar-chip" onclick="openView('profile')" title="My Profile">
+          <svg class="ico" style="width:15px;height:15px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+          <span id="headerUsername">USER</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- VIEW 1: DASHBOARD -->
+  <section class="view" id="view-dashboard">
+    <div class="wrap">
+      <div class="hero-balance-card">
+        <div class="side-icon" aria-hidden="true">
+          <svg class="ico-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+            <path d="m2 19 2-12 5.5 5L12 5l2.5 7L20 7l2 12H2Z"></path>
+          </svg>
+        </div>
+        <div class="balance-center">
+          <div class="balance-label">YOUR WALLET BALANCE</div>
+          <div class="balance-amount" id="heroBalance">₹0.00</div>
+        </div>
+        <div class="side-icon" aria-hidden="true">
+          <svg class="ico-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"></path>
+            <path d="M3 5v14a2 2 0 0 0 2 2h16v-5"></path>
+            <path d="M18 12a2 2 0 0 0 0 4h4v-4Z"></path>
+          </svg>
+        </div>
+      </div>
+
+      <div class="four-stats">
+        <div class="mini-stat" style="--accent-clr:#3b82f6; --accent-glow:rgba(59,130,246,0.35); --accent-soft:rgba(59,130,246,0.14);">
+          <svg class="ico-lg mini-stat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <line x1="18" y1="20" x2="18" y2="10"></line>
+            <line x1="12" y1="20" x2="12" y2="4"></line>
+            <line x1="6" y1="20" x2="6" y2="14"></line>
+          </svg>
+          <div class="mini-stat-num" id="dashStockCount">0</div>
+          <div class="mini-stat-title">STOCK KEYS</div>
+          <svg class="ico-lg mini-stat-corner" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"></path>
+          </svg>
+        </div>
+
+        <div class="mini-stat" style="--accent-clr:#10b981; --accent-glow:rgba(16,185,129,0.35); --accent-soft:rgba(16,185,129,0.14);">
+          <svg class="ico-lg mini-stat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+          </svg>
+          <div class="mini-stat-num" id="dashTotalSales">0</div>
+          <div class="mini-stat-title">TOTAL SALES</div>
+          <svg class="ico-lg mini-stat-corner" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="9" cy="21" r="1"></circle>
+            <circle cx="20" cy="21" r="1"></circle>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+          </svg>
+        </div>
+
+        <div class="mini-stat" style="--accent-clr:#f59e0b; --accent-glow:rgba(245,158,11,0.35); --accent-soft:rgba(245,158,11,0.14);">
+          <svg class="ico-lg mini-stat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <circle cx="12" cy="12" r="9"></circle>
+            <path d="M14.8 9A2 2 0 0 0 13 8h-2a2 2 0 0 0 0 4h2a2 2 0 0 1 0 4h-2a2 2 0 0 1-1.8-1"></path>
+            <line x1="12" y1="6" x2="12" y2="8"></line>
+            <line x1="12" y1="16" x2="12" y2="18"></line>
+          </svg>
+          <div class="mini-stat-num" id="dashTotalBalance">₹0.00</div>
+          <div class="mini-stat-title">SPENT TOTAL</div>
+          <svg class="ico-lg mini-stat-corner" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"></path>
+            <path d="M3 5v14a2 2 0 0 0 2 2h16v-5"></path>
+          </svg>
+        </div>
+
+        <div class="mini-stat" style="--accent-clr:#a855f7; --accent-glow:rgba(168,85,247,0.38); --accent-soft:rgba(168,85,247,0.15);">
+          <svg class="ico-lg mini-stat-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <polygon points="6 3 18 3 22 9 12 21 2 9 6 3"></polygon>
+          </svg>
+          <div class="mini-stat-num" id="dashTotalOrders">0</div>
+          <div class="mini-stat-title">TOTAL ORDERS</div>
+          <svg class="ico-lg mini-stat-corner" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+            <polyline points="22 4 12 14.01 9 11.01"></polyline>
+          </svg>
+        </div>
+      </div>
+
+      <div class="deposit-strip">
+        <div class="deposit-left">
+          <div class="wallet-badge-ico">
+            <svg class="ico-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"></path>
+              <path d="M3 5v14a2 2 0 0 0 2 2h16v-5"></path>
+              <path d="M18 12a2 2 0 0 0 0 4h4v-4Z"></path>
+            </svg>
+          </div>
+          <div>
+            <div class="deposit-val" id="stripBalance">₹0.00</div>
+            <div class="deposit-sub">YOUR WALLET BALANCE</div>
+          </div>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="deposit-btn" onclick="openDepositModal()">
+            <span>DEPOSIT QR</span>
+          </button>
+          <button type="button" class="deposit-btn" onclick="openView('home')">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+              <line x1="12" y1="19" x2="12" y2="5"></line>
+              <polyline points="5 12 12 5 19 12"></polyline>
+            </svg>
+            <span>BUY KEY NOW</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="sellers-card">
+        <div class="sellers-head">
+          <div class="sellers-title">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+              <circle cx="9" cy="7" r="4"></circle>
+              <path d="M22 21v-2a4 4 0 0 0-3-3.87"></path>
+              <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+            </svg>
+            <span>TOP 5 SELLERS</span>
+          </div>
+          <button type="button" class="view-all-btn" onclick="openView('history')">VIEW ALL &gt;</button>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>USERNAME</th>
+                <th>ROLE</th>
+                <th>JOINED AT</th>
+                <th>BALANCE</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="rank-badge">1</span></td>
+                <td><strong>@user001</strong></td>
+                <td><span class="role-pill">User</span></td>
+                <td>01 Dec 2026</td>
+                <td class="bal-col">₹12.00</td>
+              </tr>
+              <tr>
+                <td><span class="rank-badge">2</span></td>
+                <td><strong>@user002</strong></td>
+                <td><span class="role-pill">User</span></td>
+                <td>01 Dec 2026</td>
+                <td class="bal-col">₹9.50</td>
+              </tr>
+              <tr>
+                <td><span class="rank-badge">3</span></td>
+                <td><strong>@user003</strong></td>
+                <td><span class="role-pill">User</span></td>
+                <td>01 Dec 2026</td>
+                <td class="bal-col">₹8.90</td>
+              </tr>
+              <tr>
+                <td><span class="rank-badge">4</span></td>
+                <td><strong>@user004</strong></td>
+                <td><span class="role-pill">User</span></td>
+                <td>01 Dec 2026</td>
+                <td class="bal-col">₹7.80</td>
+              </tr>
+              <tr>
+                <td><span class="rank-badge">5</span></td>
+                <td><strong>@user005</strong></td>
+                <td><span class="role-pill">User</span></td>
+                <td>01 Dec 2026</td>
+                <td class="bal-col">₹6.75</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="action-grid">
+        <button type="button" class="tile-btn" style="--tile-clr:#10b981; --tile-glow:rgba(16,185,129,0.28);" onclick="openView('home')">
+          <svg class="ico-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="9" cy="21" r="1"></circle>
+            <circle cx="20" cy="21" r="1"></circle>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+          </svg>
+          <span>Buy Panel</span>
+        </button>
+
+        <button type="button" class="tile-btn" style="--tile-clr:#38bdf8; --tile-glow:rgba(56,189,248,0.28);" onclick="openView('history')">
+          <svg class="ico-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 3v5h5"></path>
+            <path d="M3.05 13A9 9 0 1 0 6 5.3L3 8"></path>
+            <path d="M12 7v5l4 2"></path>
+          </svg>
+          <span>History</span>
+        </button>
+
+        <a href="https://t.me/+jqB0vgCYLHxmMGVl" target="_blank" rel="noopener noreferrer" class="tile-btn" style="--tile-clr:#06b6d4; --tile-glow:rgba(6,182,212,0.28);">
+          <svg class="ico-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+          </svg>
+          <span>Support</span>
+        </a>
+      </div>
+
+      <div class="panel-footer-box">
+        <div class="panel-footer-main">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+            <polyline points="9 12 11 14 15 10"></polyline>
+          </svg>
+          <span>Powered by <strong>VIPER PANEL</strong></span>
+        </div>
+        <div class="panel-footer-copy">© 2026 All Rights Reserved</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIEW 2: LOGIN PANEL -->
+  <section class="view active" id="view-login">
+    <div class="login-stage">
+      <canvas id="loginParticlesCanvas"></canvas>
+
+      <div class="login-panel-card">
+        <div class="login-shield-wrap" aria-hidden="true">
+          <svg class="ico-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+            <path d="M12 8v4"></path>
+            <path d="M12 16h.01"></path>
+          </svg>
+        </div>
+
+        <div class="login-title">VIPER PANEL</div>
+        <div class="login-sub">AUTHORIZE ACCESS</div>
+
+        <div class="auth-mode-tabs">
+          <button type="button" class="auth-mode-btn active" id="modeLoginTab" onclick="switchAuthMode('login')">Log In</button>
+          <button type="button" class="auth-mode-btn" id="modeRegisterTab" onclick="switchAuthMode('register')">Create Account</button>
+        </div>
+
+        <input type="email" class="login-input" id="loginEmail" placeholder="EMAIL ADDRESS" autocomplete="email" />
+        <input type="text" class="login-input" id="loginUser" style="display:none;" placeholder="USER NAME" autocomplete="username" />
+        <input type="password" class="login-input" id="loginPass" placeholder="PASSWORD" autocomplete="current-password" />
+
+        <div class="login-feedback" id="loginFeedback"></div>
+
+        <button type="button" class="btn-login-now" id="loginPrimaryBtn" onclick="handlePanelLogin()">LOGIN NOW</button>
+
+        <div class="or-divider">OR LOGIN WITH</div>
+
+        <button type="button" class="btn-google-login" onclick="handleGoogleLogin()">
+          <svg class="ico" style="width:16px;height:16px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <circle cx="12" cy="12" r="9"></circle>
+            <path d="M12 12h6a6 6 0 1 1-1.76-4.24"></path>
+          </svg>
+          <span>LOG IN WITH GOOGLE</span>
+        </button>
+
+        <div class="login-links">
+          <div>
+            <button type="button" onclick="handleForgotPassword()">Forgot Password?</button>
+          </div>
+          <div>
+            <span>New User? </span>
+            <button type="button" onclick="switchAuthMode('register')">Create Account</button>
+          </div>
+        </div>
+
+        <div class="login-foot-note">© 2026 VIPER PANEL SYSTEM</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VIEW 3: STOREFRONT -->
+  <div class="view" id="view-home">
+    <section class="hero">
+      <div class="sys-tag">VIPER KEY STORE</div>
+      <h1>Buy Keys &amp; <em>Access Plans</em></h1>
+      <p>Tap Video for product demo or Buy to pick duration and place order.</p>
+    </section>
+
+    <div class="filters">
+      <button type="button" class="filter-btn active" onclick="filterItems('all', this)">All</button>
+      <button type="button" class="filter-btn" onclick="filterItems('nonroot', this)">Nonroot</button>
+      <button type="button" class="filter-btn" onclick="filterItems('root', this)">Root</button>
+      <button type="button" class="filter-btn" onclick="filterItems('ios-iphone', this)">Ios IPhone</button>
+      <button type="button" class="filter-btn" onclick="filterItems('pc', this)">Pc</button>
+    </div>
+
+    <div class="search-wrap">
+      <div class="search-box">
+        <svg class="search-filled-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M10 2a8 8 0 1 0 5.29 14l4.7 4.71a1 1 0 0 0 1.42-1.42l-4.71-4.7A8 8 0 0 0 10 2Zm0 2a6 6 0 1 1 0 12 6 6 0 0 1 0-12Z"/>
+        </svg>
+        <input
+          type="search"
+          id="storeSearchInput"
+          class="search-input"
+          placeholder="Search keys or plans (Nonroot, Root, iOS, PC)..."
+          oninput="applyStoreFilters()"
+        />
+        <button
+          type="button"
+          id="clearSearchBtn"
+          class="search-clear-btn"
+          onclick="clearStoreSearch()"
+          aria-label="Clear Search"
+          title="Clear Search"
+        >
+          <svg style="width:13px;height:13px;" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M18.3 5.71a1 1 0 0 0-1.42 0L12 10.59 7.11 5.7A1 1 0 0 0 5.7 7.11L10.59 12 5.7 16.89a1 1 0 1 0 1.41 1.41L12 13.41l4.89 4.89a1 1 0 0 0 1.41-1.41L13.41 12l4.89-4.89a1 1 0 0 0 0-1.4Z"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <main class="store-container">
+      <div class="grid" id="grid"></div>
+    </main>
+  </div>
+
+  <!-- VIEW 4: HISTORY -->
+  <section class="view" id="view-history">
+    <div class="subpage-wrap">
+      <div class="subpage-head">
+        <div>
+          <h1>Order History</h1>
+          <p style="font-size:0.78rem; color:var(--muted);">Showing Deposit &amp; Panel Buy entries only</p>
+        </div>
+        <button type="button" class="action-btn" onclick="openView('dashboard')">Dashboard</button>
+      </div>
+      <div class="history-list" id="historyList"></div>
+    </div>
+  </section>
+
+  <!-- VIEW 5: PROFILE -->
+  <section class="view" id="view-profile">
+    <div class="subpage-wrap">
+      <div class="subpage-head">
+        <div>
+          <h1>My Profile</h1>
+          <p style="font-size:0.78rem; color:var(--muted);">Online cloud account details</p>
+        </div>
+        <button type="button" class="action-btn" onclick="openView('dashboard')">Dashboard</button>
+      </div>
+
+      <div class="profile-card">
+        <div class="field-group">
+          <label for="profRole">Role (Locked)</label>
+          <input type="text" id="profRole" class="locked-field" value="Regular user" readonly disabled />
+        </div>
+
+        <div class="field-group">
+          <label for="profEmail">Email</label>
+          <input type="email" id="profEmail" readonly />
+        </div>
+
+        <div class="field-group">
+          <label for="profUsername">Username</label>
+          <input type="text" id="profUsername" />
+        </div>
+
+        <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+          <button type="button" class="action-btn" onclick="saveProfileInfo()">Save Account Online</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Deposit Modal -->
+  <div class="modal-bg" id="depositModal">
+    <div class="modal">
+      <div class="modal-head">
+        <h2>Deposit via Gateway QR</h2>
+        <button type="button" class="mini-close" onclick="closeDepositModal()" aria-label="Close Deposit Modal">
+          <svg class="ico" style="width:14px;height:14px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="item-line" id="depositStatusLine">Enter amount to generate live QR</div>
+
+      <input type="number" step="0.01" min="1" id="depositAmountInput" placeholder="Enter Deposit Amount (₹) e.g. 50" />
+      <button type="button" class="btn-confirm" id="generateQrBtn" style="width:100%; padding:10px; border-radius:10px; border:none; font-weight:800; cursor:pointer; margin-bottom:12px;" onclick="startDepositQrSession()">
+        Generate Live QR (5 Min)
+      </button>
+
+      <div id="qrSessionBox" style="display:none; text-align:center;">
+        <div style="font-size:0.78rem; color:var(--muted); margin-bottom:6px;">
+          Time Remaining: <strong id="depositTimerText" style="color:var(--glow); font-family:monospace; font-size:0.95rem;">05:00</strong>
+        </div>
+
+        <div id="qrRenderBox" style="display:inline-flex; align-items:center; justify-content:center; padding:12px; border-radius:14px; background:#ffffff; margin-bottom:10px;"></div>
+
+        <div id="qrPayloadText" style="font-size:0.7rem; color:var(--muted); word-break:break-all; margin-bottom:10px;"></div>
+
+        <button type="button" class="btn-ghost-sm" id="regenerateQrBtn" style="display:none; width:100%; margin-bottom:10px;" onclick="startDepositQrSession()">
+          QR Expired — Regenerate 5 Min QR
+        </button>
+
+        <input type="text" id="depositUtrInput" placeholder="Enter UTR / Transaction Ref (Optional)" />
+        <div class="modal-actions">
+          <button type="button" class="btn-close" onclick="closeDepositModal()">Cancel</button>
+          <button type="button" class="btn-confirm" id="confirmDepositBtn" onclick="confirmDepositPayment()">I Have Paid</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Video Preview Modal -->
+  <div class="modal-bg" id="videoModal">
+    <div class="modal modal-wide">
+      <div class="modal-head">
+        <h2 id="videoModalTitle">Product Demo Video</h2>
+        <button type="button" class="mini-close" onclick="closeVideoModal()" aria-label="Close Video Modal">
+          <svg class="ico" style="width:14px;height:14px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="item-line" id="videoModalSub">Preview &amp; Setup Guide</div>
+      <div class="video-box" id="videoPlayerContainer"></div>
+      <div class="modal-actions">
+        <button type="button" class="btn-close" onclick="closeVideoModal()">Close</button>
+        <button type="button" class="btn-confirm" id="videoModalBuyBtn">Buy This Key</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Plan & Checkout Modal -->
+  <div class="modal-bg" id="buyModal">
+    <div class="modal">
+      <div class="modal-head">
+        <h2 id="modalTitle">Select Plan</h2>
+        <button type="button" class="mini-close" onclick="closeBuyModal()" aria-label="Close Modal">
+          <svg class="ico" style="width:14px;height:14px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="item-line" id="modalSub">Item</div>
+
+      <div class="plan-list" id="planListStep">
+        <button type="button" class="plan-row" onclick="selectPlan('1 Hours', '₹ 20', 20)">
+          <span>1 Hours</span>
+          <span>₹ 20</span>
+        </button>
+        <button type="button" class="plan-row" onclick="selectPlan('1 DaYs', '₹ 60', 60)">
+          <span>1 DaYs</span>
+          <span>₹ 60</span>
+        </button>
+        <button type="button" class="plan-row" onclick="selectPlan('7 DaYs', '₹ 250', 250)">
+          <span>7 DaYs</span>
+          <span>₹ 250</span>
+        </button>
+        <button type="button" class="plan-row" onclick="selectPlan('30 DaYs', '₹ 599', 599)">
+          <span>30 DaYs</span>
+          <span>₹ 599</span>
+        </button>
+      </div>
+
+      <div class="checkout-step" id="checkoutStep">
+        <input type="text" id="custName" placeholder="Your Name" />
+        <input type="text" id="custContact" placeholder="Telegram @username or Details" />
+        <div class="modal-actions">
+          <button type="button" class="btn-close" onclick="backToPlans()">Back</button>
+          <button type="button" class="btn-confirm" id="confirmOrderBtn" onclick="sendOrder()">Confirm</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const firebaseConfig = {
+      apiKey: "AIzaSyCMlnxFliLVfXDmUZuD95shx5YU7XV6_n4",
+      authDomain: "viper-cheats-new1.firebaseapp.com",
+      databaseURL: "https://viper-cheats-new1-default-rtdb.asia-southeast1.firebasedatabase.app",
+      projectId: "viper-cheats-new1",
+      storageBucket: "viper-cheats-new1.firebasestorage.app",
+      messagingSenderId: "716854399982",
+      appId: "1:716854399982:web:ef901fc0a615a2d0abb4ff",
+      measurementId: "G-34JLE1GTKJ"
+    };
+
+    const isFirebaseConfigured = Boolean(
+      firebaseConfig.apiKey &&
+      !firebaseConfig.apiKey.startsWith("YOUR_") &&
+      firebaseConfig.projectId &&
+      !firebaseConfig.projectId.startsWith("YOUR_")
+    );
+
+    let auth = null;
+    let db = null;
+    let analytics = null;
+    let currentUser = null;
+    let unsubscribeUserDoc = null;
+    let cloudDoc = {
+      role: "Regular user",
+      email: "",
+      username: "USER",
+      balance: 0,
+      orders: []
+    };
+
+    if (isFirebaseConfigured && typeof firebase !== "undefined") {
+      const app = firebase.initializeApp(firebaseConfig);
+      auth = firebase.auth();
+      db = firebase.firestore();
+      try {
+        analytics = firebase.analytics(app);
+      } catch (e) {}
+    }
+
+    const GLOWS = ["cyan", "red", "yellow", "blue", "green"];
+    const PRODUCTS_KEY = "viper_products_v1";
+    const GATEWAY_CONFIG_KEY = "viper_gateway_config_v1";
+
+    const defaultProducts = [
+      {
+        id: "prod-nonroot-1",
+        name: "VIPER Nonroot Key",
+        category: "nonroot",
+        desc: "Smooth nonroot access key with fast setup.",
+        videoUrl: "",
+        videoData: "",
+        maintenance: false,
+        apiConfig: { enabled: false, endpoint: "", token: "" }
+      },
+      {
+        id: "prod-root-1",
+        name: "VIPER Root Key",
+        category: "root",
+        desc: "Full root-level access key with extra stability.",
+        videoUrl: "",
+        videoData: "",
+        maintenance: false,
+        apiConfig: { enabled: false, endpoint: "", token: "" }
+      },
+      {
+        id: "prod-ios-1",
+        name: "VIPER iOS iPhone Key",
+        category: "ios-iphone",
+        desc: "Dedicated iOS & iPhone plan with quick activation.",
+        videoUrl: "",
+        videoData: "",
+        maintenance: false,
+        apiConfig: { enabled: false, endpoint: "", token: "" }
+      },
+      {
+        id: "prod-pc-1",
+        name: "VIPER PC Key",
+        category: "pc",
+        desc: "Desktop PC access plan with reliable performance.",
+        videoUrl: "",
+        videoData: "",
+        maintenance: false,
+        apiConfig: { enabled: false, endpoint: "", token: "" }
+      }
+    ];
+
+    let glowIndex = 0;
+    let authMode = "login";
+    let activeCategory = "all";
+    let activeProductId = "";
+    let activeProduct = "";
+    let activePlan = "";
+    let activePrice = "";
+    let activeNumericPrice = 0;
+    let particleAnimId = null;
+
+    let depositTimerInterval = null;
+    let depositSecondsLeft = 300;
+    let pendingDepositAmount = 0;
+
+    function setFeedback(msg, ok = false) {
+      const el = document.getElementById("loginFeedback");
+      el.textContent = msg;
+      el.classList.toggle("ok", ok);
+    }
+
+    function ensureOnlineFirebase() {
+      if (!isFirebaseConfigured || !auth || !db) {
+        setFeedback("Online Firebase config missing. Add real keys to firebaseConfig.");
+        return false;
+      }
+      return true;
+    }
+
+    function getActiveRgb() {
+      return getComputedStyle(document.body).getPropertyValue("--particle-rgb").trim() || "0, 240, 255";
+    }
+
+    function getProducts() {
+      try {
+        const raw = localStorage.getItem(PRODUCTS_KEY);
+        if (!raw) {
+          localStorage.setItem(PRODUCTS_KEY, JSON.stringify(defaultProducts));
+          return [...defaultProducts];
+        }
+        return JSON.parse(raw).map(p => ({
+          ...p,
+          maintenance: Boolean(p.maintenance),
+          videoData: p.videoData || "",
+          videoUrl: p.videoUrl || "",
+          apiConfig: p.apiConfig || { enabled: false, endpoint: "", token: "" }
+        }));
+      } catch (e) {
+        return [...defaultProducts];
+      }
+    }
+
+    function getWalletBalance() {
+      return Number(cloudDoc.balance) || 0;
+    }
+
+    function getHistory() {
+      return Array.isArray(cloudDoc.orders) ? cloudDoc.orders : [];
+    }
+
+    async function persistCloudState(patch) {
+      if (!db || !currentUser) {
+        alert("Online session required.");
+        return;
+      }
+      cloudDoc = { ...cloudDoc, ...patch };
+      await db.collection("users").doc(currentUser.uid).set(patch, { merge: true });
+      refreshDashboardStats();
+      renderHistory();
+      loadProfileUI();
+    }
+
+    function getGatewayConfig() {
+      try {
+        return JSON.parse(localStorage.getItem(GATEWAY_CONFIG_KEY) || "{}");
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function refreshDashboardStats() {
+      const bal = getWalletBalance();
+      const orders = getHistory();
+      const spent = orders.reduce((sum, item) => sum + (Number(item.numericPrice) || 0), 0);
+
+      document.getElementById("heroBalance").textContent = `₹${bal.toFixed(2)}`;
+      document.getElementById("stripBalance").textContent = `₹${bal.toFixed(2)}`;
+      document.getElementById("dashStockCount").textContent = String(getProducts().length);
+      document.getElementById("dashTotalSales").textContent = String(orders.length);
+      document.getElementById("dashTotalBalance").textContent = `₹${spent.toFixed(2)}`;
+      document.getElementById("dashTotalOrders").textContent = String(orders.length);
+    }
+
+    function getCategoryLabel(cat) {
+      const map = {
+        nonroot: "NONROOT",
+        root: "ROOT",
+        "ios-iphone": "IOS IPHONE",
+        pc: "PC"
+      };
+      return map[cat] || cat.toUpperCase();
+    }
+
+    const maintenanceSvg = `
+      <svg style="width:26px;height:26px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path>
+      </svg>
+    `;
+
+    const defaultKeySvg = `
+      <svg class="ico-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"></path>
+      </svg>
+    `;
+
+    function renderStoreGrid() {
+      const products = getProducts();
+      const grid = document.getElementById("grid");
+
+      const cardsHtml = products.map(p => {
+        const isMaint = Boolean(p.maintenance);
+        const thumbCenter = isMaint
+          ? `${maintenanceSvg}<span style="font-size:0.7rem;font-weight:800;letter-spacing:0.04em;">Under Maintenance!</span>`
+          : defaultKeySvg;
+
+        const maintNotice = isMaint
+          ? `<div class="maint-status-banner">${maintenanceSvg.replace("width:26px;height:26px;", "width:14px;height:14px;")}<span>Under Maintenance!</span></div>`
+          : "";
+
+        const buyButton = isMaint
+          ? `<button type="button" class="buy-btn maint-locked" disabled aria-disabled="true">Under Maintenance!</button>`
+          : `<button type="button" class="buy-btn" onclick="openPlanList('${p.id}')">Buy</button>`;
+
+        return `
+          <div class="card ${isMaint ? "is-maint" : ""}" data-category="${p.category}">
+            <div>
+              <div class="thumb">
+                <span class="badge">${getCategoryLabel(p.category)}</span>
+                ${thumbCenter}
+              </div>
+              <h3>${p.name}</h3>
+              <p>${p.desc || "Instant activation key."}</p>
+              ${maintNotice}
+            </div>
+            <div class="card-btns">
+              <button type="button" class="video-btn" onclick="openVideoModal('${p.id}')">
+                <svg style="width:14px;height:14px;" viewBox="0 0 24 24" fill="currentColor">
+                  <polygon points="6 4 20 12 6 20 6 4"></polygon>
+                </svg>
+                <span>Video</span>
+              </button>
+              ${buyButton}
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      grid.innerHTML = `${cardsHtml}<div class="empty-search-msg" id="emptySearchMsg">No matching key or plan found.</div>`;
+      applyStoreFilters();
+    }
+
+    function buildVideoEmbedHtml(prod) {
+      if (prod.videoData) {
+        return `<video src="${prod.videoData}" controls autoplay playsinline></video>`;
+      }
+
+      const url = (prod.videoUrl || "").trim();
+      if (!url) {
+        return `<div style="height:100%; display:flex; align-items:center; justify-content:center; padding:16px; text-align:center; color:var(--muted); font-size:0.84rem;">
+          Demo video not set for this product yet.
+        </div>`;
+      }
+
+      const ytMatch = url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/shorts\/)([A-Za-z0-9_-]{6,})/);
+      if (ytMatch) {
+        return `<iframe src="https://www.youtube.com/embed/${ytMatch[1]}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+      }
+
+      const driveMatch = url.match(/drive\.google\.com\/file\/d\/([^/]+)/);
+      if (driveMatch) {
+        return `<iframe src="https://drive.google.com/file/d/${driveMatch[1]}/preview" allow="autoplay" allowfullscreen></iframe>`;
+      }
+
+      return `<video src="${url}" controls autoplay playsinline></video>`;
+    }
+
+    function openVideoModal(prodId) {
+      const prod = getProducts().find(item => item.id === prodId);
+      if (!prod) return;
+
+      document.getElementById("videoModalTitle").textContent = prod.name;
+      document.getElementById("videoModalSub").textContent = prod.maintenance
+        ? "Under Maintenance! • Demo Video"
+        : `Category: ${getCategoryLabel(prod.category)}`;
+      document.getElementById("videoPlayerContainer").innerHTML = buildVideoEmbedHtml(prod);
+
+      const buyBtn = document.getElementById("videoModalBuyBtn");
+      if (prod.maintenance) {
+        buyBtn.disabled = true;
+        buyBtn.textContent = "Under Maintenance!";
+        buyBtn.onclick = null;
+      } else {
+        buyBtn.disabled = false;
+        buyBtn.textContent = "Buy This Key";
+        buyBtn.onclick = () => {
+          closeVideoModal();
+          openPlanList(prod.id);
+        };
+      }
+
+      document.getElementById("videoModal").classList.add("open");
+    }
+
+    function closeVideoModal() {
+      document.getElementById("videoPlayerContainer").innerHTML = "";
+      document.getElementById("videoModal").classList.remove("open");
+    }
+
+    function openDepositModal() {
+      document.getElementById("depositModal").classList.add("open");
+    }
+
+    function closeDepositModal() {
+      clearDepositTimer();
+      document.getElementById("depositModal").classList.remove("open");
+    }
+
+    function clearDepositTimer() {
+      if (depositTimerInterval) {
+        clearInterval(depositTimerInterval);
+        depositTimerInterval = null;
+      }
+    }
+
+    function formatMinSec(totalSec) {
+      const safe = Math.max(0, totalSec);
+      const mm = String(Math.floor(safe / 60)).padStart(2, "0");
+      const ss = String(safe % 60).padStart(2, "0");
+      return `${mm}:${ss}`;
+    }
+
+    function startDepositCountdown() {
+      clearDepositTimer();
+      depositSecondsLeft = 300;
+      document.getElementById("regenerateQrBtn").style.display = "none";
+      document.getElementById("confirmDepositBtn").disabled = false;
+      document.getElementById("depositTimerText").textContent = formatMinSec(depositSecondsLeft);
+
+      depositTimerInterval = setInterval(() => {
+        depositSecondsLeft -= 1;
+        document.getElementById("depositTimerText").textContent = formatMinSec(depositSecondsLeft);
+
+        if (depositSecondsLeft <= 0) {
+          clearDepositTimer();
+          document.getElementById("depositStatusLine").textContent = "QR Session Expired (5:00)";
+          document.getElementById("regenerateQrBtn").style.display = "block";
+          document.getElementById("confirmDepositBtn").disabled = true;
+        }
+      }, 1000);
+    }
+
+    function loadQrLibIfNeeded() {
+      return new Promise((resolve, reject) => {
+        if (typeof QRCode !== "undefined") return resolve();
+        const s = document.createElement("script");
+        s.src = "https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js";
+        s.onload = () => resolve();
+        s.onerror = () => reject(new Error("QR library load failed"));
+        document.head.appendChild(s);
+      });
+    }
+
+    async function fetchGatewayQrPayload(amount, cfg) {
+      const txnId = `VIPER_${Date.now()}`;
+      const upiId = cfg.upiId || "viperpanel@upi";
+      const fallbackUpi = `upi://pay?pa=${encodeURIComponent(upiId)}&pn=${encodeURIComponent("VIPER PANEL")}&am=${encodeURIComponent(amount.toFixed(2))}&cu=INR&tr=${encodeURIComponent(txnId)}`;
+
+      if (cfg.endpoint && cfg.apiKey) {
+        try {
+          const res = await fetch(cfg.endpoint, {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              "Authorization": `Bearer ${cfg.apiKey}`,
+              "x-api-key": cfg.apiKey
+            },
+            body: JSON.stringify({
+              amount,
+              currency: "INR",
+              order_id: txnId,
+              expires_in: 300
+            })
+          });
+          if (res.ok) {
+            const data = await res.json().catch(() => ({}));
+            const qrStr = data.qr_string || data.qr_payload || data.upi_intent || data.payment_url || data.qr_code;
+            if (qrStr) {
+              return { qrString: String(qrStr), source: "Gateway API" };
+            }
+          }
+        } catch (err) {}
+      }
+
+      return { qrString: fallbackUpi, source: "UPI QR" };
+    }
+
+    async function startDepositQrSession() {
+      const amt = parseFloat(document.getElementById("depositAmountInput").value);
+      if (Number.isNaN(amt) || amt <= 0) {
+        alert("Enter a valid deposit amount.");
+        return;
+      }
+
+      pendingDepositAmount = amt;
+      const cfg = getGatewayConfig();
+      const genBtn = document.getElementById("generateQrBtn");
+      genBtn.disabled = true;
+      genBtn.textContent = "Generating QR...";
+
+      try {
+        await loadQrLibIfNeeded();
+        const { qrString, source } = await fetchGatewayQrPayload(amt, cfg);
+
+        const qrBox = document.getElementById("qrRenderBox");
+        qrBox.innerHTML = "";
+        new QRCode(qrBox, {
+          text: qrString,
+          width: 176,
+          height: 176,
+          colorDark: "#05020d",
+          colorLight: "#ffffff"
+        });
+
+        document.getElementById("qrSessionBox").style.display = "block";
+        document.getElementById("qrPayloadText").textContent = `${source} • ₹${amt.toFixed(2)}`;
+        document.getElementById("depositStatusLine").textContent = `Pay ₹${amt.toFixed(2)} within 5 minutes`;
+        startDepositCountdown();
+      } catch (e) {
+        alert("Unable to render QR code.");
+      } finally {
+        genBtn.disabled = false;
+        genBtn.textContent = "Generate Live QR (5 Min)";
+      }
+    }
+
+    async function confirmDepositPayment() {
+      if (depositSecondsLeft <= 0) {
+        alert("QR session expired. Regenerate a new QR.");
+        return;
+      }
+      if (!pendingDepositAmount || pendingDepositAmount <= 0 || !currentUser) return;
+
+      const utr = document.getElementById("depositUtrInput").value.trim() || `DEP-${Date.now().toString().slice(-6)}`;
+      const nextBal = Number((getWalletBalance() + pendingDepositAmount).toFixed(2));
+      const updatedHistory = [{
+        type: "deposit",
+        key: utr,
+        product: "Wallet Deposit",
+        duration: "Gateway QR",
+        price: `₹ ${pendingDepositAmount.toFixed(2)}`,
+        numericPrice: pendingDepositAmount,
+        status: "Credited",
+        customer: "Deposit QR"
+      }, ...getHistory()];
+
+      await persistCloudState({ balance: nextBal, orders: updatedHistory });
+
+      clearDepositTimer();
+      document.getElementById("depositUtrInput").value = "";
+      document.getElementById("depositAmountInput").value = "";
+      document.getElementById("qrSessionBox").style.display = "none";
+      closeDepositModal();
+      pendingDepositAmount = 0;
+    }
+
+    function switchAuthMode(mode) {
+      authMode = mode;
+      const isReg = mode === "register";
+      document.getElementById("modeLoginTab").classList.toggle("active", !isReg);
+      document.getElementById("modeRegisterTab").classList.toggle("active", isReg);
+      document.getElementById("loginUser").style.display = isReg ? "block" : "none";
+      document.getElementById("loginPrimaryBtn").textContent = isReg ? "CREATE ACCOUNT" : "LOGIN NOW";
+      setFeedback("");
+    }
+
+    function loadProfileUI() {
+      document.getElementById("profRole").value = "Regular user";
+      document.getElementById("profEmail").value = cloudDoc.email || (currentUser ? currentUser.email : "");
+      document.getElementById("profUsername").value = cloudDoc.username || "USER";
+      document.getElementById("headerUsername").textContent = cloudDoc.username || "USER";
+    }
+
+    async function saveProfileInfo() {
+      if (!currentUser) return;
+      const username = document.getElementById("profUsername").value.trim();
+      if (!username) {
+        alert("Username cannot be empty.");
+        return;
+      }
+      await persistCloudState({ username });
+      alert("Profile saved online.");
+    }
+
+    async function handleForgotPassword() {
+      if (!ensureOnlineFirebase()) return;
+      const email = document.getElementById("loginEmail").value.trim();
+      if (!email) {
+        setFeedback("Enter your email address to reset password.");
+        return;
+      }
+      try {
+        await auth.sendPasswordResetEmail(email);
+        setFeedback(`Password reset email sent to ${email}`, true);
+      } catch (err) {
+        setFeedback(err.message || "Failed to send reset email.");
+      }
+    }
+
+    async function handlePanelLogin() {
+      if (!ensureOnlineFirebase()) return;
+      const email = document.getElementById("loginEmail").value.trim();
+      const pass = document.getElementById("loginPass").value;
+      const uname = document.getElementById("loginUser").value.trim();
+      const btn = document.getElementById("loginPrimaryBtn");
+
+      if (!email || !pass) {
+        setFeedback("Enter email and password.");
+        return;
+      }
+
+      btn.disabled = true;
+      setFeedback("Authenticating online...", true);
+
+      try {
+        if (authMode === "register") {
+          if (!uname) {
+            setFeedback("Enter a username.");
+            btn.disabled = false;
+            return;
+          }
+          const cred = await auth.createUserWithEmailAndPassword(email, pass);
+          const newDoc = {
+            role: "Regular user",
+            email,
+            username: uname,
+            balance: 0,
+            orders: [],
+            createdAt: firebase.firestore.FieldValue.serverTimestamp()
+          };
+          await db.collection("users").doc(cred.user.uid).set(newDoc);
+          cloudDoc = { ...newDoc, createdAt: null };
+        } else {
+          await auth.signInWithEmailAndPassword(email, pass);
+        }
+      } catch (err) {
+        setFeedback(err.message || "Authentication failed.");
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    async function handleGoogleLogin() {
+      if (!ensureOnlineFirebase()) return;
+      try {
+        const provider = new firebase.auth.GoogleAuthProvider();
+        await auth.signInWithPopup(provider);
+      } catch (err) {
+        setFeedback(err.message || "Google sign-in failed.");
+      }
+    }
+
+    async function handleLogout() {
+      if (unsubscribeUserDoc) {
+        unsubscribeUserDoc();
+        unsubscribeUserDoc = null;
+      }
+      if (auth && currentUser) {
+        await auth.signOut();
+      }
+      currentUser = null;
+      openView("login");
+    }
+
+    function initLoginParticles() {
+      const canvas = document.getElementById("loginParticlesCanvas");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+
+      function resize() {
+        canvas.width = canvas.parentElement.clientWidth || window.innerWidth;
+        canvas.height = canvas.parentElement.clientHeight || window.innerHeight;
+      }
+      resize();
+      window.addEventListener("resize", resize);
+
+      const count = 44;
+      const dots = Array.from({ length: count }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        vx: (Math.random() - 0.5) * 0.75,
+        vy: (Math.random() - 0.5) * 0.75,
+        r: 4 + Math.random() * 4.5
+      }));
+
+      if (particleAnimId) cancelAnimationFrame(particleAnimId);
+
+      function draw() {
+        const rgb = getActiveRgb();
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        for (let i = 0; i < dots.length; i++) {
+          const d = dots[i];
+          d.x += d.vx;
+          d.y += d.vy;
+          if (d.x < 0 || d.x > canvas.width) d.vx *= -1;
+          if (d.y < 0 || d.y > canvas.height) d.vy *= -1;
+
+          for (let j = i + 1; j < dots.length; j++) {
+            const o = dots[j];
+            const dist = Math.hypot(d.x - o.x, d.y - o.y);
+            if (dist < 118) {
+              ctx.strokeStyle = `rgba(${rgb}, ${0.32 * (1 - dist / 118)})`;
+              ctx.lineWidth = 1.3;
+              ctx.beginPath();
+              ctx.moveTo(d.x, d.y);
+              ctx.lineTo(o.x, o.y);
+              ctx.stroke();
+            }
+          }
+
+          ctx.fillStyle = `rgb(${rgb})`;
+          ctx.beginPath();
+          ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        particleAnimId = requestAnimationFrame(draw);
+      }
+      draw();
+    }
+
+    function updateClock() {
+      const now = new Date();
+      const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+      const dd = String(now.getDate()).padStart(2, "0");
+      const mmm = months[now.getMonth()];
+      const yyyy = now.getFullYear();
+
+      let hours = now.getHours();
+      const mins = String(now.getMinutes()).padStart(2, "0");
+      const ampm = hours >= 12 ? "PM" : "AM";
+      hours = hours % 12 || 12;
+      const hh = String(hours).padStart(2, "0");
+
+      const dEl = document.getElementById("liveDate");
+      const cEl = document.getElementById("liveClock");
+      if (dEl) dEl.textContent = `${dd} ${mmm} ${yyyy}`;
+      if (cEl) cEl.textContent = `${hh}:${mins} ${ampm}`;
+    }
+
+    function applyGlow(color) {
+      if (!GLOWS.includes(color)) color = "cyan";
+      glowIndex = GLOWS.indexOf(color);
+      document.body.setAttribute("data-glow", color);
+      document.getElementById("glowBtnLabel").textContent = color.toUpperCase();
+      localStorage.setItem("viper_glow_color", color);
+    }
+
+    function cycleGlow() {
+      glowIndex = (glowIndex + 1) % GLOWS.length;
+      applyGlow(GLOWS[glowIndex]);
+    }
+
+    function openDrawer() {
+      document.getElementById("sideDrawer").classList.add("open");
+      document.getElementById("drawerBackdrop").classList.add("open");
+    }
+
+    function closeDrawer() {
+      document.getElementById("sideDrawer").classList.remove("open");
+      document.getElementById("drawerBackdrop").classList.remove("open");
+    }
+
+    function openView(viewName) {
+      if (viewName !== "login" && !currentUser) {
+        viewName = "login";
+      }
+
+      const isLoginOnly = viewName === "login";
+      document.body.classList.toggle("login-only-mode", isLoginOnly);
+
+      document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+      const target = document.getElementById(`view-${viewName}`);
+      if (target) {
+        void target.offsetWidth;
+        target.classList.add("active");
+      }
+
+      document.getElementById("navDashboard").classList.toggle("active", viewName === "dashboard");
+      document.getElementById("navBuyKey").classList.toggle("active", viewName === "home");
+      document.getElementById("navHistory").classList.toggle("active", viewName === "history");
+      document.getElementById("navProfile").classList.toggle("active", viewName === "profile");
+
+      if (viewName === "home") renderStoreGrid();
+      if (viewName === "history") renderHistory();
+      if (viewName === "profile") loadProfileUI();
+      if (viewName === "login") {
+        setTimeout(initLoginParticles, 30);
+      }
+
+      closeDrawer();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function filterItems(cat, btn) {
+      activeCategory = cat;
+      document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      applyStoreFilters();
+    }
+
+    function applyStoreFilters() {
+      const searchInput = document.getElementById("storeSearchInput");
+      const clearBtn = document.getElementById("clearSearchBtn");
+      const emptyMsg = document.getElementById("emptySearchMsg");
+      const q = (searchInput ? searchInput.value : "").trim().toLowerCase();
+
+      if (clearBtn) {
+        clearBtn.classList.toggle("visible", q.length > 0);
+      }
+
+      let visibleCount = 0;
+      document.querySelectorAll("#grid .card").forEach(card => {
+        const matchesCat = activeCategory === "all" || card.dataset.category === activeCategory;
+        const text = card.textContent.toLowerCase();
+        const matchesQuery = !q || text.includes(q);
+        const show = matchesCat && matchesQuery;
+        card.style.display = show ? "flex" : "none";
+        if (show) visibleCount++;
+      });
+
+      if (emptyMsg) {
+        emptyMsg.style.display = visibleCount === 0 ? "block" : "none";
+      }
+    }
+
+    function clearStoreSearch() {
+      const input = document.getElementById("storeSearchInput");
+      if (input) {
+        input.value = "";
+        input.focus();
+      }
+      applyStoreFilters();
+    }
+
+    function openPlanList(prodId) {
+      const prod = getProducts().find(p => p.id === prodId);
+      if (!prod) return;
+      if (prod.maintenance) {
+        alert(`${prod.name} is currently Under Maintenance!`);
+        return;
+      }
+
+      activeProductId = prod.id;
+      activeProduct = prod.name;
+      document.getElementById("modalTitle").textContent = prod.name;
+      document.getElementById("modalSub").textContent = "Choose duration:";
+      document.getElementById("planListStep").style.display = "flex";
+      document.getElementById("checkoutStep").classList.remove("active");
+      document.getElementById("buyModal").classList.add("open");
+    }
+
+    function selectPlan(plan, price, numPrice) {
+      activePlan = plan;
+      activePrice = price;
+      activeNumericPrice = numPrice;
+      document.getElementById("modalSub").textContent = `${plan} = ${price}`;
+      document.getElementById("planListStep").style.display = "none";
+      document.getElementById("checkoutStep").classList.add("active");
+    }
+
+    function backToPlans() {
+      document.getElementById("modalSub").textContent = "Choose duration:";
+      document.getElementById("checkoutStep").classList.remove("active");
+      document.getElementById("planListStep").style.display = "flex";
+    }
+
+    function closeBuyModal() {
+      document.getElementById("buyModal").classList.remove("open");
+    }
+
+    function generateFallbackKey() {
+      const p1 = Math.random().toString(36).substring(2, 6).toUpperCase();
+      const p2 = Math.random().toString(36).substring(2, 6).toUpperCase();
+      return `VIPER-${p1}-${p2}`;
+    }
+
+    async function resolveDeliveryKey(prod, duration, customer, contact) {
+      const apiCfg = prod?.apiConfig;
+      if (apiCfg && apiCfg.enabled && apiCfg.endpoint) {
+        try {
+          const headers = { "Content-Type": "application/json" };
+          if (apiCfg.token) headers["Authorization"] = `Bearer ${apiCfg.token}`;
+
+          const res = await fetch(apiCfg.endpoint, {
+            method: "POST",
+            headers,
+            body: JSON.stringify({
+              product: prod.name,
+              category: prod.category,
+              duration,
+              customer,
+              contact
+            })
+          });
+          if (res.ok) {
+            const data = await res.json().catch(() => ({}));
+            const apiKey = data.key || data.license_key || data.code || (data.data && data.data.key);
+            if (apiKey) return String(apiKey);
+          }
+        } catch (err) {}
+      }
+
+      return generateFallbackKey();
+    }
+
+    function renderHistory() {
+      const list = getHistory();
+      const container = document.getElementById("historyList");
+
+      if (!list.length) {
+        container.innerHTML = `<div class="history-card"><span style="color:var(--muted); font-size:0.84rem;">No Deposit or Panel Buy history yet.</span></div>`;
+        return;
+      }
+
+      container.innerHTML = list.map(item => {
+        const tag = item.type === "deposit" ? "DEPOSIT" : "PANEL BUY";
+        return `
+          <div class="history-card">
+            <div class="history-top">
+              <span class="history-prod">[${tag}] ${item.product}</span>
+              <span class="history-price">${item.price}</span>
+            </div>
+            <div class="history-meta">
+              <span class="key-chip">KEY/REF: ${item.key}</span>
+              <span>${item.duration} • <strong>${item.status || "Delivered"}</strong></span>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    async function sendOrder() {
+      if (!currentUser) return;
+      const prod = getProducts().find(p => p.id === activeProductId);
+      if (prod && prod.maintenance) {
+        alert("This product is Under Maintenance!");
+        closeBuyModal();
+        renderStoreGrid();
+        return;
+      }
+
+      const btn = document.getElementById("confirmOrderBtn");
+      btn.disabled = true;
+      btn.textContent = "Processing...";
+
+      const name = document.getElementById("custName").value.trim() || cloudDoc.username || "Customer";
+      const contact = document.getElementById("custContact").value.trim() || "N/A";
+      const assignedKey = await resolveDeliveryKey(prod || { name: activeProduct, category: "nonroot" }, activePlan, name, contact);
+
+      const updated = [{
+        type: "panel_buy",
+        key: assignedKey,
+        product: `${activeProduct} (Panel Buy)`,
+        duration: activePlan,
+        price: activePrice,
+        numericPrice: activeNumericPrice,
+        status: "Delivered",
+        customer: `${name} (${contact})`
+      }, ...getHistory()];
+
+      await persistCloudState({ orders: updated });
+
+      btn.disabled = false;
+      btn.textContent = "Confirm";
+
+      const text = `NEW ORDER [VIPER PANEL]\nKey: ${assignedKey}\nProduct: ${activeProduct}\nDuration: ${activePlan}\nPrice: ${activePrice}\nName: ${name}\nDetails: ${contact}`;
+      window.open(`https://t.me/+jqB0vgCYLHxmMGVl?text=${encodeURIComponent(text)}`, "_blank", "noopener,noreferrer");
+      closeBuyModal();
+    }
+
+    async function syncUserFromAuth(user) {
+      if (unsubscribeUserDoc) {
+        unsubscribeUserDoc();
+        unsubscribeUserDoc = null;
+      }
+
+      currentUser = user;
+      if (!user) {
+        cloudDoc = { role: "Regular user", email: "", username: "USER", balance: 0, orders: [] };
+        refreshDashboardStats();
+        renderHistory();
+        loadProfileUI();
+        openView("login");
+        return;
+      }
+
+      if (db) {
+        const ref = db.collection("users").doc(user.uid);
+        const snap = await ref.get();
+        if (!snap.exists) {
+          const initDoc = {
+            role: "Regular user",
+            email: user.email || "",
+            username: (user.email || "user").split("@")[0],
+            balance: 0,
+            orders: []
+          };
+          await ref.set(initDoc);
+          cloudDoc = initDoc;
+        }
+
+        unsubscribeUserDoc = ref.onSnapshot((docSnap) => {
+          if (docSnap.exists) {
+            cloudDoc = {
+              role: "Regular user",
+              email: user.email || "",
+              username: "USER",
+              balance: 0,
+              orders: [],
+              ...docSnap.data()
+            };
+            refreshDashboardStats();
+            renderHistory();
+            loadProfileUI();
+          }
+        });
+      }
+
+      refreshDashboardStats();
+      renderHistory();
+      loadProfileUI();
+      openView("dashboard");
+    }
+
+    switchAuthMode("login");
+    applyGlow(localStorage.getItem("viper_glow_color") || "cyan");
+    renderStoreGrid();
+    refreshDashboardStats();
+    renderHistory();
+    updateClock();
+    setInterval(updateClock, 1000);
+    openView("login");
+
+    if (auth) {
+      auth.onAuthStateChanged((user) => {
+        syncUserFromAuth(user);
+      });
+    }
+  </script>
+</body>
+</html>
